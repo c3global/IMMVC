@@ -38,9 +38,15 @@ export default function Footer() {
           <ul className="space-y-2 text-sm text-white/85">
             {NAV_SECONDARY.map((item) => (
               <li key={item.to}>
-                <Link to={item.to} className="hover:text-[var(--c-gold-light)] transition">
-                  {item.label}
-                </Link>
+                {item.external ? (
+                  <a href={item.to} className="hover:text-[var(--c-gold-light)] transition">
+                    {item.label}
+                  </a>
+                ) : (
+                  <Link to={item.to} className="hover:text-[var(--c-gold-light)] transition">
+                    {item.label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>

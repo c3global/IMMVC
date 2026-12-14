@@ -1,0 +1,63 @@
+// mamasandmentors.com/blog
+// The posts are written in Ligna (Mamas & Mentors Blog). Ligna serves them on a
+// behind-the-scenes address (SOURCE). This function fetches each blog page from
+// there and rewrites its links so readers only ever see mamasandmentors.com/blog.
+const SOURCE_HOST = 'blogsource.mamasandmentors.com';
+const SOURCE = `https://${SOURCE_HOST}`;
+const PUBLIC = 'https://mamasandmentors.com';
+
+// Any form of the source address: https://, http:// or //, with or without www.
+const HOST_RE = /(?:https?:)?\/\/(?:www\.)?blogsource\.mamasandmentors\.com/gi;
+const REWRITE_TYPES = /text\/html|xml|json|javascript|text\/css/i;
+
+export function rewrite(body) {
+  return body
+    // Blog pages: show them on the public address.
+    .replace(new RegExp(HOST_RE.source + '(?=/blog(?:[/?#"\'\\s)]|$))', 'gi'), PUBLIC)
+    // Everything else from the source (pictures, scripts, styles) keeps loading from Ligna.
+    .replace(HOST_RE, SOURCE)
+    // Root-relative files outside /blog (pictures, scripts, styles) would hit the main
+    // site, so load them from Ligna. Page links like /about stay on mamasandmentors.com.
+    .replace(/((?:src|poster|data-src)=["'])\/(?!\/)/gi, `$1${SOURCE}/`)
+    .replace(/(href=["'])\/(?!\/|blog(?:[/?#"']|$))([^"'?#]*\.[a-z0-9]{2,5}(?:[?#][^"']*)?["'])/gi, `$1${SOURCE}/$2`)
+    .replace(/(srcset=["'])\/(?!\/)/gi, `$1${SOURCE}/`)
+    .replace(/(url\(\s*["']?)\/(?!\/)/gi, `$1${SOURCE}/`);
+}
+
+export default async (request) => {
+  const url = new URL(request.url);
+  let res;
+  try {
+    res = await fetch(SOURCE + url.pathname + url.search, {
+      method: request.method,
+      headers: {
+        accept: request.headers.get('accept') || '*/*',
+        'accept-language': request.headers.get('accept-language') || 'en-US',
+        'user-agent': request.headers.get('user-agent') || 'mamasandmentors.com',
+      },
+      body: ['GET', 'HEAD'].includes(request.method) ? undefined : await request.arrayBuffer(),
+      redirect: 'manual',
+    });
+  } catch {
+    return new Response('The blog is taking a moment to load. Please refresh the page.', {
+      status: 502,
+      headers: { 'content-type': 'text/plain; charset=utf-8' },
+    });
+  }
+
+  const headers = new Headers(res.headers);
+  const location = headers.get('location');
+  if (location) headers.set('location', rewrite(location));
+  headers.delete('content-length');
+  headers.delete('content-encoding');
+  headers.delete('content-security-policy');
+
+  const type = headers.get('content-type') || '';
+  if (!REWRITE_TYPES.test(type) || request.method === 'HEAD') {
+    return new Response(res.body, { status: res.status, headers });
+  }
+  const text = rewrite(await res.text());
+  return new Response(text, { status: res.status, headers });
+};
+
+export const config = { path: ['/blog', '/blog/*'] };

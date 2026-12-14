@@ -41,6 +41,7 @@ export const NAV_SECONDARY = [
   { to: '/about', label: 'About' },
   { to: '/community', label: 'Join the Community' },
   { to: '/resources', label: 'Resource Hub' },
+  { to: '/blog', label: 'Blog', external: true },
   { to: '/connect', label: 'Connect' },
 ];
 
