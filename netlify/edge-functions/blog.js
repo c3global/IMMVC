@@ -24,6 +24,20 @@ export function rewrite(body) {
     .replace(/(url\(\s*["']?)\/(?!\/)/gi, `$1${SOURCE}/`);
 }
 
+// Ligna points the page's canonical and og:url tags at its own hidden address
+// (often its home page), so search engines would credit blogsource instead of
+// this site. Point them at the address the reader is on, unless they already
+// name a mamasandmentors.com/blog page.
+export function fixCanonical(html, path) {
+  const here = PUBLIC + path;
+  const keep = (value) => value.toLowerCase().startsWith(PUBLIC + '/blog');
+  return html
+    .replace(/<link\b[^>]*\brel=["']canonical["'][^>]*>/gi, (tag) =>
+      tag.replace(/\bhref=(["'])([^"']*)\1/i, (m, q, v) => (keep(v) ? m : `href=${q}${here}${q}`)))
+    .replace(/<meta\b[^>]*\b(?:property|name)=["'](?:og:url|twitter:url)["'][^>]*>/gi, (tag) =>
+      tag.replace(/\bcontent=(["'])([^"']*)\1/i, (m, q, v) => (keep(v) ? m : `content=${q}${here}${q}`)));
+}
+
 export default async (request) => {
   const url = new URL(request.url);
   let res;
@@ -56,7 +70,8 @@ export default async (request) => {
   if (!REWRITE_TYPES.test(type) || request.method === 'HEAD') {
     return new Response(res.body, { status: res.status, headers });
   }
-  const text = rewrite(await res.text());
+  let text = rewrite(await res.text());
+  if (/text\/html/i.test(type)) text = fixCanonical(text, url.pathname);
   return new Response(text, { status: res.status, headers });
 };
 
