@@ -51,7 +51,7 @@ body.mm-blog a{color:var(--mm-magenta)}
 @media(min-width:1024px){.mm-wrap{padding:0 48px}}
 .mm-gold-line{height:2px;background:linear-gradient(90deg,transparent 0%,var(--mm-gold) 15%,var(--mm-gold-light) 50%,var(--mm-gold) 85%,transparent 100%)}
 .mm-eyebrow{font:700 11px/1.4 Lato,sans-serif;text-transform:uppercase;letter-spacing:.32em;margin:0}
-.mm-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:16px 32px;font:700 11px/1 Lato,sans-serif;text-transform:uppercase;letter-spacing:.22em;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.mm-btn{white-space:nowrap;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:16px 32px;font:700 11px/1 Lato,sans-serif;text-transform:uppercase;letter-spacing:.22em;text-decoration:none;transition:transform .3s,box-shadow .3s}
 body.mm-blog .mm-btn-magenta{color:#fff;background:linear-gradient(135deg,#db3d9e 0%,#ff2768 100%);box-shadow:0 14px 30px -12px rgba(219,61,158,.55)}
 .mm-btn-magenta:hover{transform:translateY(-2px);box-shadow:0 22px 50px -14px rgba(219,61,158,.7)}
 body.mm-blog .mm-btn-outline{color:var(--mm-magenta);border:2px solid var(--mm-gold);padding:14px 30px}
@@ -60,7 +60,8 @@ body.mm-blog .mm-btn-outline{color:var(--mm-magenta);border:2px solid var(--mm-g
 /* Header */
 .mm-header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,175,55,.4);box-shadow:0 4px 20px -12px rgba(20,16,27,.15)}
 .mm-header-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
-.mm-header img{display:block;height:48px;width:auto}
+.mm-header-row>a{flex-shrink:0}
+.mm-header img{display:block;height:48px;width:auto;max-width:none}
 .mm-nav{display:none;align-items:center;gap:22px}
 body.mm-blog .mm-nav a,body.mm-blog .mm-drawer nav a{color:rgba(20,16,27,.75);text-decoration:none;font:700 11px/1 Lato,sans-serif;text-transform:uppercase;letter-spacing:.14em;white-space:nowrap;transition:color .3s}
 body.mm-blog .mm-nav a:hover,body.mm-blog .mm-drawer nav a:hover{color:var(--mm-magenta)}
@@ -103,7 +104,7 @@ body.mm-blog .mm-soon-card h2{font:700 clamp(1.8rem,4vw,2.6rem)/1.15 'Playfair D
 .mm-footer{background:#0b0b10;color:#fff;position:relative}
 .mm-footer-grid{display:grid;gap:40px;padding-top:64px;padding-bottom:56px}
 @media(min-width:768px){.mm-footer-grid{grid-template-columns:1.4fr 1fr 1fr 1.3fr}}
-.mm-footer img{display:block;height:60px;width:auto}
+.mm-footer img{display:block;height:60px;width:auto;max-width:none}
 .mm-footer p.mm-about{font-size:14px;line-height:1.7;color:rgba(255,255,255,.7);max-width:300px;margin:18px 0 0}
 .mm-footer p.mm-tag{font:italic 400 16px/1.4 'Playfair Display',Georgia,serif;color:var(--mm-blush);margin:14px 0 0}
 .mm-footer h4{font:700 11px/1.4 Lato,sans-serif;text-transform:uppercase;letter-spacing:.32em;color:var(--mm-blush);margin:0 0 16px}
