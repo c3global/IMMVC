@@ -2,6 +2,8 @@
 // The posts are written in Ligna (Mamas & Mentors Blog). Ligna serves them on a
 // behind-the-scenes address (SOURCE). This function fetches each blog page from
 // there and rewrites its links so readers only ever see mamasandmentors.com/blog.
+import { dressPage } from '../lib/blog-theme.js';
+
 const SOURCE_HOST = 'blogsource.mamasandmentors.com';
 const SOURCE = `https://${SOURCE_HOST}`;
 const PUBLIC = 'https://mamasandmentors.com';
@@ -71,7 +73,7 @@ export default async (request) => {
     return new Response(res.body, { status: res.status, headers });
   }
   let text = rewrite(await res.text());
-  if (/text\/html/i.test(type)) text = fixCanonical(text, url.pathname);
+  if (/text\/html/i.test(type)) text = dressPage(fixCanonical(text, url.pathname), url.pathname);
   return new Response(text, { status: res.status, headers });
 };
 
