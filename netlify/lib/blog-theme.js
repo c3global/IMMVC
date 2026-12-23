@@ -114,6 +114,36 @@ body.mm-blog .mm-footer a{color:rgba(255,255,255,.85);text-decoration:none;font-
 body.mm-blog .mm-footer a:hover{color:var(--mm-gold-light)}
 .mm-footer-base{border-top:1px solid rgba(255,255,255,.1);padding-top:22px;padding-bottom:26px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font:400 11px/1.5 Lato,sans-serif;text-transform:uppercase;letter-spacing:.22em;color:rgba(255,255,255,.55)}
 .mm-footer-base span:last-child{color:rgba(255,196,212,.85)}
+
+/* Ligna's blog list (bv3-blog-*) */
+.bv3-blog-index{max-width:1200px;margin:0 auto;padding:64px 24px 96px;box-sizing:border-box}
+.bv3-blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+@media(max-width:960px){.bv3-blog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.bv3-blog-index{padding:40px 18px 64px}.bv3-blog-grid{grid-template-columns:1fr;gap:24px}}
+.bv3-blog-card{background:#fff;border:1px solid rgba(212,175,55,.35);border-radius:20px;overflow:hidden;box-shadow:0 18px 40px -28px rgba(20,16,27,.35);transition:transform .25s,box-shadow .25s}
+.bv3-blog-card:hover{transform:translateY(-4px);box-shadow:0 26px 50px -26px rgba(219,61,158,.45)}
+body.mm-blog .bv3-blog-card-link{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none}
+.bv3-blog-card-link:focus-visible{outline:3px solid var(--mm-magenta);outline-offset:3px}
+.bv3-blog-card-media img{display:block;width:100%;aspect-ratio:16/10;height:auto;object-fit:cover;background:var(--mm-blush)}
+.bv3-blog-card-body{display:flex;flex-direction:column;gap:10px;flex:1;padding:22px 24px 26px}
+.bv3-blog-card-cat{font:700 11px/1.4 Lato,sans-serif;text-transform:uppercase;letter-spacing:.18em;color:var(--mm-magenta)}
+body.mm-blog .bv3-blog-card-title{font:700 1.3rem/1.3 'Playfair Display',Georgia,serif;color:var(--mm-ink);margin:0}
+.bv3-blog-card-summary{font-size:15px;line-height:1.65;color:rgba(20,16,27,.72);margin:0}
+.bv3-blog-card-meta,.bv3-blog-post-meta{display:flex;flex-wrap:wrap;gap:4px 0;font-size:12px;letter-spacing:.04em;color:rgba(20,16,27,.55);margin-top:auto}
+.bv3-blog-card-meta span+span:before,.bv3-blog-post-meta span+span:before{content:'·';margin:0 10px;color:var(--mm-gold)}
+/* Ligna's single post */
+body.mm-blog article:not(.bv3-blog-card){max-width:780px;margin:0 auto;padding:64px 24px 96px;box-sizing:border-box;font-size:17px;line-height:1.8}
+body.mm-blog article:not(.bv3-blog-card) h1{font:700 clamp(2rem,5vw,3rem)/1.15 'Playfair Display',Georgia,serif;color:var(--mm-ink);margin:12px 0 16px}
+body.mm-blog article:not(.bv3-blog-card) h2{font-size:clamp(1.4rem,3vw,1.75rem);line-height:1.3;margin:2.2em 0 .6em}
+body.mm-blog article:not(.bv3-blog-card) h5{font:700 12px/1.4 Lato,sans-serif;text-transform:uppercase;letter-spacing:.2em;color:var(--mm-magenta);margin:3em 0 .5em;padding-top:2em;border-top:1px solid rgba(212,175,55,.4)}
+body.mm-blog article:not(.bv3-blog-card) > div:first-child{font:700 11px/1.6 Lato,sans-serif;text-transform:uppercase;letter-spacing:.18em;color:var(--mm-magenta)}
+body.mm-blog article:not(.bv3-blog-card) > div:first-child h1{text-transform:none;letter-spacing:0}
+body.mm-blog article:not(.bv3-blog-card) > div:first-child > :not(h1){color:rgba(20,16,27,.55)}
+body.mm-blog article:not(.bv3-blog-card) > div:first-child > :first-child{color:var(--mm-magenta)}
+body.mm-blog article img{max-width:100%;height:auto}
+body.mm-blog article:not(.bv3-blog-card) > img,.bv3-blog-post-hero{display:block;width:100%;border-radius:20px;margin:28px 0 36px}
+body.mm-blog article li{margin:.35em 0}
+@media(max-width:620px){body.mm-blog article:not(.bv3-blog-card){padding:40px 18px 64px;font-size:16px}}
 `;
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
