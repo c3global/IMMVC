@@ -77,7 +77,7 @@ body.mm-blog .mm-nav a:hover,body.mm-blog .mm-drawer nav a:hover{color:var(--mm-
 .mm-drawer nav{position:absolute;right:0;top:56px;width:min(86vw,340px);background:#fff;border:1px solid rgba(212,175,55,.5);border-radius:20px;box-shadow:0 30px 70px -30px rgba(20,16,27,.35);padding:16px 22px 22px;display:flex;flex-direction:column}
 body.mm-blog .mm-drawer nav a{display:block;padding:13px 0;font-size:13px;letter-spacing:.16em;border-bottom:1px solid rgba(20,16,27,.06)}
 body.mm-blog .mm-drawer nav a.mm-btn{margin-top:16px;border-bottom:0;align-self:flex-start;color:#fff}
-@media(min-width:1280px){.mm-nav,.mm-actions{display:flex}.mm-drawer{display:none}.mm-header img{height:52px}}
+@media(min-width:1360px){.mm-nav,.mm-actions{display:flex}.mm-drawer{display:none}.mm-header img{height:52px}}
 
 /* Hero */
 .mm-hero{position:relative;overflow:hidden;color:#fff;text-align:center;background:linear-gradient(135deg,#db3d9e 0%,#ff2768 100%);padding:72px 0 80px}
