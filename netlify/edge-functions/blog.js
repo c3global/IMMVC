@@ -72,6 +72,11 @@ export default async (request) => {
   if (!REWRITE_TYPES.test(type) || request.method === 'HEAD') {
     return new Response(res.body, { status: res.status, headers });
   }
+  if (url.searchParams.has('mm-debug-source')) {
+    // TEMPORARY: show the raw Ligna response so the design fix can be checked. Remove before merge.
+    const raw = await res.text();
+    return new Response(`status ${res.status}\ncontent-type ${type}\n\n${raw}`, { headers: { 'content-type': 'text/plain; charset=utf-8' } });
+  }
   let text = rewrite(await res.text());
   if (/text\/html/i.test(type)) text = dressPage(fixCanonical(text, url.pathname), url.pathname);
   return new Response(text, { status: res.status, headers });
