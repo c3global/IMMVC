@@ -131,6 +131,8 @@ body.mm-blog .bv3-blog-card-title{font:700 1.3rem/1.3 'Playfair Display',Georgia
 .bv3-blog-card-summary{font-size:15px;line-height:1.65;color:rgba(20,16,27,.72);margin:0}
 .bv3-blog-card-meta,.bv3-blog-post-meta{display:flex;flex-wrap:wrap;gap:4px 0;font-size:12px;letter-spacing:.04em;color:rgba(20,16,27,.55);margin-top:auto}
 .bv3-blog-card-meta span+span:before,.bv3-blog-post-meta span+span:before{content:'·';margin:0 10px;color:var(--mm-gold)}
+.bv3-blog-card-meta span:first-child{display:none}
+.bv3-blog-card-meta span:nth-child(2):before{content:none}
 /* Ligna's single post */
 body.mm-blog article:not(.bv3-blog-card){max-width:780px;margin:0 auto;padding:64px 24px 96px;box-sizing:border-box;font-size:17px;line-height:1.8}
 body.mm-blog article:not(.bv3-blog-card) h1{font:700 clamp(2rem,5vw,3rem)/1.15 'Playfair Display',Georgia,serif;color:var(--mm-ink);margin:12px 0 16px}
