@@ -202,7 +202,11 @@ export function isFrontPage(path) {
 
 // Wraps a Ligna blog page in the Mamas & Mentors design.
 export function dressPage(html, path, year = new Date().getFullYear()) {
-  if (!/<body\b/i.test(html) || html.includes('class="mm-header"')) return html;
+  if (html.includes('class="mm-header"')) return html;
+  // Ligna's blog pages can leave out the opening <body> tag; add one after </head>.
+  if (!/<body\b/i.test(html)) {
+    html = /<\/head>/i.test(html) ? html.replace(/<\/head>/i, '</head><body>') : '<body>' + html;
+  }
   const head = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${FONTS}"><style id="mm-blog-theme">${CSS}</style>`;
   const top = HEADER + (isFrontPage(path) ? HERO + (hasPosts(html) ? '' : COMING_SOON) : '');
 

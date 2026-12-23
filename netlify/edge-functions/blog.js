@@ -22,7 +22,9 @@ export function rewrite(body) {
     // site, so load them from Ligna. Page links like /about stay on mamasandmentors.com.
     .replace(/((?:src|poster|data-src)=["'])\/(?!\/)/gi, `$1${SOURCE}/`)
     .replace(/(href=["'])\/(?!\/|blog(?:[/?#"']|$))([^"'?#]*\.[a-z0-9]{2,5}(?:[?#][^"']*)?["'])/gi, `$1${SOURCE}/$2`)
-    .replace(/(srcset=["'])\/(?!\/)/gi, `$1${SOURCE}/`)
+    // srcset lists several addresses; every root-relative one must load from Ligna.
+    .replace(/((?:data-)?srcset=)(["'])([^"']*)\2/gi, (m, attr, q, list) =>
+      attr + q + list.replace(/(^|,\s*)\/(?!\/)/g, `$1${SOURCE}/`) + q)
     .replace(/(url\(\s*["']?)\/(?!\/)/gi, `$1${SOURCE}/`);
 }
 
@@ -72,14 +74,10 @@ export default async (request) => {
   if (!REWRITE_TYPES.test(type) || request.method === 'HEAD') {
     return new Response(res.body, { status: res.status, headers });
   }
-  if (url.searchParams.has('mm-debug-source')) {
-    // TEMPORARY: show the raw Ligna response so the design fix can be checked. Remove before merge.
-    const raw = await res.text();
-    return new Response(`status ${res.status}\ncontent-type ${type}\n\n${raw}`, { headers: { 'content-type': 'text/plain; charset=utf-8' } });
-  }
   let text = rewrite(await res.text());
   if (/text\/html/i.test(type)) text = dressPage(fixCanonical(text, url.pathname), url.pathname);
   return new Response(text, { status: res.status, headers });
 };
 
-export const config = { path: ['/blog', '/blog/*'] };
+// /api/app/* is Ligna's picture service (thumb.php), which its scripts can also request.
+export const config = { path: ['/blog', '/blog/*', '/api/app/*'] };
