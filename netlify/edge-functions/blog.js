@@ -2,6 +2,8 @@
 // The posts are written in Ligna (Mamas & Mentors Blog). Ligna serves them on a
 // behind-the-scenes address (SOURCE). This function fetches each blog page from
 // there and rewrites its links so readers only ever see mamasandmentors.com/blog.
+import { dressPage } from '../lib/blog-theme.js';
+
 const SOURCE_HOST = 'blogsource.mamasandmentors.com';
 const SOURCE = `https://${SOURCE_HOST}`;
 const PUBLIC = 'https://mamasandmentors.com';
@@ -20,8 +22,24 @@ export function rewrite(body) {
     // site, so load them from Ligna. Page links like /about stay on mamasandmentors.com.
     .replace(/((?:src|poster|data-src)=["'])\/(?!\/)/gi, `$1${SOURCE}/`)
     .replace(/(href=["'])\/(?!\/|blog(?:[/?#"']|$))([^"'?#]*\.[a-z0-9]{2,5}(?:[?#][^"']*)?["'])/gi, `$1${SOURCE}/$2`)
-    .replace(/(srcset=["'])\/(?!\/)/gi, `$1${SOURCE}/`)
+    // srcset lists several addresses; every root-relative one must load from Ligna.
+    .replace(/((?:data-)?srcset=)(["'])([^"']*)\2/gi, (m, attr, q, list) =>
+      attr + q + list.replace(/(^|,\s*)\/(?!\/)/g, `$1${SOURCE}/`) + q)
     .replace(/(url\(\s*["']?)\/(?!\/)/gi, `$1${SOURCE}/`);
+}
+
+// Ligna points the page's canonical and og:url tags at its own hidden address
+// (often its home page), so search engines would credit blogsource instead of
+// this site. Point them at the address the reader is on, unless they already
+// name a mamasandmentors.com/blog page.
+export function fixCanonical(html, path) {
+  const here = PUBLIC + path;
+  const keep = (value) => value.toLowerCase().startsWith(PUBLIC + '/blog');
+  return html
+    .replace(/<link\b[^>]*\brel=["']canonical["'][^>]*>/gi, (tag) =>
+      tag.replace(/\bhref=(["'])([^"']*)\1/i, (m, q, v) => (keep(v) ? m : `href=${q}${here}${q}`)))
+    .replace(/<meta\b[^>]*\b(?:property|name)=["'](?:og:url|twitter:url)["'][^>]*>/gi, (tag) =>
+      tag.replace(/\bcontent=(["'])([^"']*)\1/i, (m, q, v) => (keep(v) ? m : `content=${q}${here}${q}`)));
 }
 
 export default async (request) => {
@@ -56,8 +74,10 @@ export default async (request) => {
   if (!REWRITE_TYPES.test(type) || request.method === 'HEAD') {
     return new Response(res.body, { status: res.status, headers });
   }
-  const text = rewrite(await res.text());
+  let text = rewrite(await res.text());
+  if (/text\/html/i.test(type)) text = dressPage(fixCanonical(text, url.pathname), url.pathname);
   return new Response(text, { status: res.status, headers });
 };
 
-export const config = { path: ['/blog', '/blog/*'] };
+// /api/app/* is Ligna's picture service (thumb.php), which its scripts can also request.
+export const config = { path: ['/blog', '/blog/*', '/api/app/*'] };
