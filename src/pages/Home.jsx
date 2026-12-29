@@ -173,14 +173,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* IMMVC 2026 HIGHLIGHT — magenta block */}
+      {/* IMMVC 2027 HIGHLIGHT — magenta block */}
       <section className="relative overflow-hidden py-24 sm:py-32 bg-stage-pink text-white">
         <span className="gold-vert-line" style={{ left: '8%' }} />
         <span className="gold-vert-line" style={{ right: '8%' }} />
 
         <div className="container-x relative grid lg:grid-cols-12 gap-12 items-center">
           <FadeIn className="lg:col-span-7">
-            <p className="eyebrow text-white/85">IMMVC 2026</p>
+            <p className="eyebrow text-white/85">IMMVC 2027</p>
             <h2 className="h-display mt-4">
               The annual flagship event
               <span className="block editorial italic font-normal normal-case tracking-normal" style={{ color: '#ffe6a8' }}>
