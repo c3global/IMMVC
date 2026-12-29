@@ -126,9 +126,9 @@ export const CONFERENCE_HISTORY = [
   },
   {
     year: '2027',
-    headline: 'The fourth — May 5–7.',
+    headline: 'The fourth — May 7–9.',
     body:
-      'Wednesday, Thursday, Friday. Three days of stories from across the world. Early bird registration opens May 9, 2026.',
+      'Friday, Saturday, Sunday. Three days of stories from across the world. Early bird registration opens May 9, 2026.',
     upcoming: true,
   },
 ];
@@ -137,9 +137,9 @@ export const CONFERENCE_HISTORY = [
 export const CONF = {
   year: '2027',
   number: 'fourth',
-  dates: 'May 5–7, 2027',
-  datesLong: 'May 5–7, 2027 · Wednesday, Thursday, Friday',
-  monthRange: 'May 5–7',
+  dates: 'May 7–9, 2027',
+  datesLong: 'May 7–9, 2027 · Friday, Saturday, Sunday',
+  monthRange: 'May 7–9',
   duration: 'three days',
   format: 'Pre-recorded + Live',
   location: '100% Virtual · Global',
